@@ -1,0 +1,395 @@
+*{
+    margin :0;
+    padding:0;
+    box-sizing: border-box;
+}
+body{
+    font-family: "Segoe UI",Arial,sans-serif;
+    background-color: #f4f8fb;
+    color:#1f2d3d;
+}
+.navbar{
+    display : flex;
+    justify-content:space-between;
+    align-items: center;
+    padding :16px 40px;
+    background-color: #ffffff;
+    box-shadow:0 2px 6px rgba(0,0,0,0.08);
+}
+.logo{
+    font-size:22px;
+    color:#0a7d8c;
+}
+.navbar nav a{
+    margin-left: 20px;
+    text-decoration:none;
+    color:#1f2d3d;
+    font-weight:500;
+}
+.btn-outline{
+    padding:8px 16px;
+    border:2px solid #0a7d8c;
+    border-radius:6px;
+    color:#0a7d8c !important;
+}
+.hero{
+    text-align: center;
+    padding:80px 20px;
+}
+.hero h2 {
+    font-size:40px;
+    margin-bottom: 16px;
+}
+.hero p {
+    font-size: 18px;
+    color: #52606d;
+    margin-bottom: 32px;
+
+}
+.btn{
+    display:inline-block;
+    padding:14px 28px;
+    background-color: #0a7d8c;
+    color:#ffffff;
+    text-decoration:none;
+    border-radius: 8px;
+    font-weight: 600;
+}
+.btn:hover{
+    background-color: #086470;
+}
+.features{
+    display:flex;
+    justify-content: center;
+    gap:24px;
+    padding:0 40px 60px;
+    flex-wrap: wrap;
+}
+.card{
+    background-color: #ffffff;
+    padding:24px;
+    border-radius: 10px;
+    width:260px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+.card h3{
+    color : #0a7d8c;
+    margin-bottom: 8px;
+}
+footer{
+    text-align:center;
+    padding:20px;
+    color:#7b8794;
+    font-size:34px;
+}
+.page {
+    padding: 40px 20px;
+}
+
+.page-title {
+    text-align: center;
+    font-size: 32px;
+    margin-bottom: 32px;
+}
+
+.logo-link {
+    text-decoration: none;
+}
+
+.specialization {
+    color: #0a7d8c;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.card p {
+    margin-bottom: 4px;
+    color: #52606d;
+}
+
+.fee {
+    margin-top: 8px;
+    font-weight: 600;
+    color: #1f2d3d !important;
+}
+
+.empty {
+    text-align: center;
+    color: #7b8794;
+}
+.form-card {
+    max-width: 420px;
+    margin: 0 auto;
+    background-color: #ffffff;
+    padding: 32px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.form-card h2 {
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.form-card label {
+    display: block;
+    margin: 14px 0 6px;
+    font-weight: 500;
+}
+
+.form-card input,
+.form-card select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #cbd2d9;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+.btn-full {
+    width: 100%;
+    margin-top: 24px;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.form-footer {
+    text-align: center;
+    margin-top: 16px;
+    color: #52606d;
+}
+
+.form-footer a {
+    color: #0a7d8c;
+}
+
+.alert {
+    padding: 10px 14px;
+    border-radius: 6px;
+    margin-bottom: 12px;
+    font-size: 14px;
+}
+
+.alert-error {
+    background-color: #fdecea;
+    color: #a12622;
+}
+
+.alert-success {
+    background-color: #e6f6ef;
+    color: #146c43;
+}
+
+.field-error {
+    color: #a12622;
+    font-size: 13px;
+    margin-top: 4px;
+}
+
+.role-badge {
+    text-align: center;
+    color: #0a7d8c;
+    font-weight: 600;
+    margin: -20px 0 32px;
+}
+
+.inline-form {
+    display: inline;
+    margin-left: 20px;
+}
+
+.btn-logout {
+    background: none;
+    cursor: pointer;
+    font-size: 15px;
+}
+.two-column {
+    display: flex;
+    gap: 24px;
+    max-width: 1000px;
+    margin: 0 auto;
+    flex-wrap: wrap;
+}
+
+.panel {
+    flex: 1;
+    min-width: 300px;
+    background-color: #ffffff;
+    padding: 24px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.panel h3 {
+    margin: 16px 0 12px;
+}
+
+.panel label {
+    display: block;
+    margin: 14px 0 6px;
+    font-weight: 500;
+}
+
+.panel input,
+.panel select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #cbd2d9;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+.date-picker {
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.date-picker label {
+    width: 100%;
+    margin: 0;
+}
+
+.date-picker input {
+    flex: 1;
+}
+
+.btn-small {
+    padding: 10px 16px;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.slot-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.slot-table th,
+.slot-table td {
+    text-align: left;
+    padding: 10px 8px;
+    border-bottom: 1px solid #e4e7eb;
+}
+
+.slot-table th {
+    color: #52606d;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.badge {
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.badge-free {
+    background-color: #e6f6ef;
+    color: #146c43;
+}
+
+.badge-booked {
+    background-color: #fdf1dc;
+    color: #8a5300;
+}
+
+.link-danger {
+    background: none;
+    border: none;
+    color: #a12622;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.link-danger:hover {
+    text-decoration: underline;
+}
+
+.narrow {
+    max-width: 1000px;
+    margin: 0 auto 16px;
+}
+
+.card-link {
+    text-decoration: none;
+    color: inherit;
+    border: 2px solid transparent;
+}
+
+.card-link:hover {
+    border-color: #0a7d8c;
+}
+.narrow-panel {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.date-pills {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+}
+
+.pill {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 10px 14px;
+    border: 1px solid #cbd2d9;
+    border-radius: 8px;
+    text-decoration: none;
+    color: #1f2d3d;
+    min-width: 72px;
+    font-size: 13px;
+}
+
+.pill:hover {
+    border-color: #0a7d8c;
+}
+
+.pill-active {
+    background-color: #0a7d8c;
+    border-color: #0a7d8c;
+    color: #ffffff;
+}
+
+.slot-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+    gap: 10px;
+}
+
+.slot-btn {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #0a7d8c;
+    background-color: #ffffff;
+    color: #0a7d8c;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.slot-btn:hover {
+    background-color: #0a7d8c;
+    color: #ffffff;
+}
+
+.card-btn {
+    margin-top: 14px;
+    display: inline-block;
+    color: #ffffff !important;
+}
+
+.status-BOOKED { background-color: #e7f0fd; color: #1d4f91; }
+.status-CHECKED_IN { background-color: #fdf1dc; color: #8a5300; }
+.status-IN_PROGRESS { background-color: #efe7fd; color: #5b2a91; }
+.status-COMPLETED { background-color: #e6f6ef; color: #146c43; }
+.status-CANCELLED { background-color: #f1f1f1; color: #616161; }

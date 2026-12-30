@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Appointment - CityCare Hospital</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+    <header class="navbar">
+        <a th:href="@{/}" class="logo-link"><h1 class="logo">CityCare Hospital</h1></a>
+        <nav>
+            <a th:href="@{/doctors}">Doctors</a>
+            <a th:href="@{/patient/appointments}">My appointments</a>
+            <form th:action="@{/logout}" method="post" class="inline-form">
+                <button type="submit" class="btn-outline btn-logout">Logout</button>
+            </form>
+        </nav>
+    </header>
+
+    <main class="page">
+        <h2 class="page-title">Book an appointment</h2>
+        <p class="role-badge"
+           th:text="${doctor.user.fullName} + ' · ' + ${doctor.specialization} + ' · Fee ₹' + ${doctor.consultationFee}">Doctor</p>
+
+        <div class="alert alert-error narrow" th:if="${error}" th:text="${error}"></div>
+
+        <section class="panel narrow-panel">
+            <h3>1. Choose a date</h3>
+            <div class="date-pills">
+                <a th:each="d : ${dates}"
+                   th:href="@{/patient/book/{id}(id=${doctor.id}, date=${d})}"
+                   th:classappend="${d == selectedDate} ? 'pill-active'"
+                   class="pill">
+                    <span th:text="${#temporals.format(d, 'EEE')}">Mon</span>
+                    <strong th:text="${#temporals.format(d, 'dd MMM')}">01 Jan</strong>
+                </a>
+            </div>
+
+            <h3>2. Pick a time</h3>
+            <p class="empty" th:if="${#lists.isEmpty(slots)}">No free slots on this date. Try another day.</p>
+
+            <div class="slot-grid" th:unless="${#lists.isEmpty(slots)}">
+                <form th:each="slot : ${slots}" th:action="@{/patient/book}" method="post">
+                    <input type="hidden" name="slotId" th:value="${slot.id}">
+                    <input type="hidden" name="doctorId" th:value="${doctor.id}">
+                    <input type="hidden" name="date" th:value="${selectedDate}">
+                    <button type="submit" class="slot-btn"
+                            th:text="${#temporals.format(slot.startTime, 'hh:mm a')}"
+                            onclick="return confirm('Book this time slot?');">10:00 AM</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+</body>
+</html>

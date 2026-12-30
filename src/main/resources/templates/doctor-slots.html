@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Availability - CityCare Hospital</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+    <header class="navbar">
+        <a th:href="@{/}" class="logo-link"><h1 class="logo">CityCare Hospital</h1></a>
+        <nav>
+            <a th:href="@{/dashboard}">Dashboard</a>
+            <form th:action="@{/logout}" method="post" class="inline-form">
+                <button type="submit" class="btn-outline btn-logout">Logout</button>
+            </form>
+        </nav>
+    </header>
+
+    <main class="page">
+        <h2 class="page-title">My availability</h2>
+        <p class="role-badge" th:text="${doctor.user.fullName} + ' · ' + ${doctor.specialization}">Doctor</p>
+
+        <div class="alert alert-success narrow" th:if="${success}" th:text="${success}"></div>
+        <div class="alert alert-error narrow" th:if="${error}" th:text="${error}"></div>
+
+        <div class="two-column">
+
+            <!-- Left: slots for the selected date -->
+            <section class="panel">
+                <form th:action="@{/doctor/slots}" method="get" class="date-picker">
+                    <label for="date">Show slots for</label>
+                    <input type="date" id="date" name="date" th:value="${selectedDate}">
+                    <button type="submit" class="btn btn-small">View</button>
+                </form>
+
+                <h3 th:text="${#temporals.format(selectedDate, 'EEEE, dd MMM yyyy')}">Date</h3>
+
+                <p class="empty" th:if="${#lists.isEmpty(slots)}">No slots on this date.</p>
+
+                <table class="slot-table" th:unless="${#lists.isEmpty(slots)}">
+                    <thead>
+                        <tr><th>Time</th><th>Status</th><th></th></tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="slot : ${slots}">
+                            <td th:text="${#temporals.format(slot.startTime, 'hh:mm a')} + ' - ' + ${#temporals.format(slot.endTime, 'hh:mm a')}">10:00 - 10:15</td>
+                            <td>
+                                <span class="badge badge-booked" th:if="${slot.booked}">Booked</span>
+                                <span class="badge badge-free" th:unless="${slot.booked}">Free</span>
+                            </td>
+                            <td>
+                                <form th:unless="${slot.booked}"
+                                      th:action="@{/doctor/slots/{id}/delete(id=${slot.id})}" method="post">
+                                    <input type="hidden" name="date" th:value="${selectedDate}">
+                                    <button type="submit" class="link-danger">Delete</button>
+                                </form>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Right: generate new slots -->
+            <section class="panel">
+                <form th:action="@{/doctor/slots/generate}" th:object="${form}" method="post" novalidate>
+                    <h3>Add slots</h3>
+
+                    <label for="slotDate">Date</label>
+                    <input type="date" id="slotDate" th:field="*{slotDate}">
+                    <p class="field-error" th:if="${#fields.hasErrors('slotDate')}" th:errors="*{slotDate}"></p>
+
+                    <label for="startTime">From</label>
+                    <input type="time" id="startTime" th:field="*{startTime}">
+                    <p class="field-error" th:if="${#fields.hasErrors('startTime')}" th:errors="*{startTime}"></p>
+
+                    <label for="endTime">To</label>
+                    <input type="time" id="endTime" th:field="*{endTime}">
+                    <p class="field-error" th:if="${#fields.hasErrors('endTime')}" th:errors="*{endTime}"></p>
+
+                    <label for="durationMinutes">Each slot (minutes)</label>
+                    <select id="durationMinutes" th:field="*{durationMinutes}">
+                        <option value="10">10</option>
+                        <option value="15">15</option>
+                        <option value="20">20</option>
+                        <option value="30">30</option>
+                        <option value="45">45</option>
+                        <option value="60">60</option>
+                    </select>
+                    <p class="field-error" th:if="${#fields.hasErrors('durationMinutes')}" th:errors="*{durationMinutes}"></p>
+
+                    <button type="submit" class="btn btn-full">Generate slots</button>
+                </form>
+            </section>
+
+        </div>
+    </main>
+
+</body>
+</html>

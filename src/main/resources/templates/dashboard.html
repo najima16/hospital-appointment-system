@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - CityCare Hospital</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+    <header class="navbar">
+        <a th:href="@{/}" class="logo-link"><h1 class="logo">CityCare Hospital</h1></a>
+        <nav>
+            <form th:action="@{/logout}" method="post" class="inline-form">
+                <button type="submit" class="btn-outline btn-logout">Logout</button>
+            </form>
+        </nav>
+    </header>
+
+    <main class="page">
+        <h2 class="page-title">Welcome, <span th:text="${name}">User</span></h2>
+        <p class="role-badge" th:text="${role}">ROLE</p>
+
+       <section class="features" th:if="${role == 'PATIENT'}">
+            <a th:href="@{/doctors}" class="card card-link"><h3>Book appointment</h3><p>Choose a doctor and time slot</p></a>
+            <a th:href="@{/patient/appointments}" class="card card-link"><h3>My appointments</h3><p>View or cancel your bookings</p></a>
+        </section>
+
+        <section class="features" th:if="${role == 'DOCTOR'}">
+            <a th:href="@{/doctor/slots}" class="card card-link"><h3>My availability</h3><p>Add or remove your time slots and see which are booked</p></a>
+        </section>
+
+         <section class="features" th:if="${role == 'ADMIN'}">
+            <a th:href="@{/doctors}" class="card card-link"><h3>Doctors</h3><p>View all doctors in the hospital</p></a>
+        </section>
+    </main>
+
+</body>
+</html>

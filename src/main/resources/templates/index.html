@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Hospital Appointment system</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <header class ="navbar">
+        <h1 class="logo" th:text="${hospitalname}">Hospital</h1>
+        <nav>
+           <a th:href="@{/login}">Login</a>
+            <a th:href="@{/register}" class="btn-outline">Register</a>
+        </nav>
+    </header>
+    <main class="hero">
+        <h2>Skip the waiting room.</h2>
+                <p>Book your doctor's appointment online, get your token number, and skip the long wait.</p>
+        <a th:href="@{/doctors}" class="btn">Book an Appointment</a>
+    </main>
+    <section class="features">
+        <div class="card">
+            <h3>Book in seconds</h3>
+            <p>Choose a doctor and an available time slot.</p>
+        </div>
+        <div class="card">
+            <h3>Get a token number</h3>
+            <p>Every booking gets a token so you know your place.</p>
+        </div>
+        <div class="card">
+            <h3>Manage your bookings</h3>
+            <p>View your appointments and cancel if plans change.</p>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 <span th:text="${hospitalname}">Hospital</span></p>
+    </footer>
+</body>
+</html>

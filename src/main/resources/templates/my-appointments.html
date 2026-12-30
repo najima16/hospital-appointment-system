@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Appointments - CityCare Hospital</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+    <header class="navbar">
+        <a th:href="@{/}" class="logo-link"><h1 class="logo">CityCare Hospital</h1></a>
+        <nav>
+            <a th:href="@{/dashboard}">Dashboard</a>
+            <a th:href="@{/doctors}">Book new</a>
+            <form th:action="@{/logout}" method="post" class="inline-form">
+                <button type="submit" class="btn-outline btn-logout">Logout</button>
+            </form>
+        </nav>
+    </header>
+
+    <main class="page">
+        <h2 class="page-title">My appointments</h2>
+
+        <div class="alert alert-success narrow" th:if="${success}" th:text="${success}"></div>
+        <div class="alert alert-error narrow" th:if="${error}" th:text="${error}"></div>
+
+        <section class="panel narrow-panel">
+            <p class="empty" th:if="${#lists.isEmpty(appointments)}">
+                You have no appointments yet. <a th:href="@{/doctors}">Book one now</a>.
+            </p>
+
+            <table class="slot-table" th:unless="${#lists.isEmpty(appointments)}">
+                <thead>
+                    <tr><th>Date & time</th><th>Doctor</th><th>Token</th><th>Status</th><th></th></tr>
+                </thead>
+                <tbody>
+                    <tr th:each="a : ${appointments}">
+                        <td>
+                            <span th:text="${#temporals.format(a.appointmentDate, 'dd MMM yyyy')}">Date</span><br>
+                            <small th:text="${#temporals.format(a.startTime, 'hh:mm a')}">Time</small>
+                        </td>
+                        <td>
+                            <span th:text="${a.doctor.user.fullName}">Doctor</span><br>
+                            <small th:text="${a.doctor.specialization}">Specialization</small>
+                        </td>
+                        <td><strong th:text="${a.tokenNumber}">1</strong></td>
+                        <td><span class="badge" th:classappend="'status-' + ${a.status}" th:text="${a.status}">BOOKED</span></td>
+                        <td>
+                            <form th:if="${a.status.name() == 'BOOKED' and a.appointmentDate.atTime(a.startTime).isAfter(now)}"
+                                  th:action="@{/patient/appointments/{id}/cancel(id=${a.id})}" method="post">
+                                <button type="submit" class="link-danger"
+                                        onclick="return confirm('Cancel this appointment?');">Cancel</button>
+                            </form>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+</body>
+</html>
