@@ -393,3 +393,100 @@ footer{
 .status-IN_PROGRESS { background-color: #efe7fd; color: #5b2a91; }
 .status-COMPLETED { background-color: #e6f6ef; color: #146c43; }
 .status-CANCELLED { background-color: #f1f1f1; color: #616161; }
+
+/* Mobile Responsive Design */
+@media screen and (max-width: 600px) {
+
+    /* Navigation bar */
+    .navbar {
+        padding: 14px 16px;
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+
+    .logo {
+        font-size: 18px;
+        white-space: nowrap;
+    }
+
+    .navbar nav {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-shrink: 0;
+    }
+
+    .navbar nav a {
+        margin-left: 0;
+        font-size: 14px;
+    }
+
+    .btn-outline {
+        padding: 7px 12px;
+        border-width: 1.5px;
+    }
+
+    /* Main heading */
+    .hero {
+        padding: 55px 16px;
+    }
+
+    .hero h2 {
+        font-size: clamp(30px, 8vw, 40px);
+        line-height: 1.2;
+    }
+
+    .hero p {
+        font-size: 16px;
+        line-height: 1.5;
+    }
+
+    .btn {
+        padding: 13px 20px;
+        font-size: 15px;
+    }
+
+    /* Feature cards */
+    .features {
+        padding: 0 16px 40px;
+        gap: 18px;
+    }
+
+    .card {
+        width: 100%;
+        max-width: 360px;
+    }
+
+    /* Footer */
+    footer {
+        font-size: 22px;
+        padding: 20px 10px;
+    }
+
+    /* Other pages */
+    .page {
+        padding: 25px 14px;
+    }
+
+    .page-title {
+        font-size: 26px;
+    }
+
+    .form-card {
+        padding: 22px 18px;
+    }
+
+    .panel {
+        min-width: 0;
+        width: 100%;
+    }
+
+    .slot-table {
+        font-size: 13px;
+    }
+
+    .slot-table th,
+    .slot-table td {
+        padding: 8px 5px;
+    }
+}
