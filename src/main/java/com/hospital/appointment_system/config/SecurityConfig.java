@@ -15,14 +15,15 @@ public class SecurityConfig {
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
-            .authorizeHttpRequests(auth -> auth
-                .requestMatchers("/", "/login", "/register", "/doctors",
-                                 "/css/**", "/error", "/h2-console/**").permitAll()
-                .requestMatchers("/admin/**").hasRole("ADMIN")
-                .requestMatchers("/doctor/**").hasRole("DOCTOR")
-                .requestMatchers("/patient/**").hasRole("PATIENT")
-                .anyRequest().authenticated()
-            )
+                    .authorizeHttpRequests(auth -> auth
+            .requestMatchers("/", "/login", "/register", "/doctors",
+                            "/css/**", "/images/**", "/error",
+                            "/h2-console/**").permitAll()
+            .requestMatchers("/admin/**").hasRole("ADMIN")
+            .requestMatchers("/doctor/**").hasRole("DOCTOR")
+            .requestMatchers("/patient/**").hasRole("PATIENT")
+            .anyRequest().authenticated()
+        )
             .formLogin(form -> form
                 .loginPage("/login")
                 .usernameParameter("email")

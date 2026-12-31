@@ -490,3 +490,161 @@ footer{
         padding: 8px 5px;
     }
 }
+
+/* =================================
+   CITYCARE DOCTORS PAGE DESIGN
+================================= */
+
+.doctor-page {
+    padding: 35px 25px 60px;
+}
+
+.doctor-page .page-title {
+    font-size: 36px;
+    color: #1f2d3d;
+    margin-bottom: 32px;
+    text-align: center;
+}
+
+.doctor-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    max-width: 1150px;
+    margin: 0 auto;
+}
+
+.doctor-card {
+    background: #ffffff;
+    padding: 14px;
+    border-radius: 18px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0, 100, 120, 0.09);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.doctor-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 22px rgba(0, 100, 120, 0.15);
+}
+
+.doctor-photo {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    object-position: center 25%;
+    border-radius: 12px;
+    display: block;
+    margin-bottom: 16px;
+}
+
+.doctor-card h3 {
+    color: #0a7d8c;
+    font-size: 23px;
+    margin-bottom: 10px;
+}
+
+.doctor-card p {
+    color: #52606d;
+    font-size: 16px;
+    margin-bottom: 7px;
+}
+
+.doctor-card .specialization {
+    color: #1f2d3d;
+    font-weight: 600;
+}
+
+.doctor-divider {
+    height: 1px;
+    background: #e4eaf0;
+    margin: 14px 8px;
+}
+
+.doctor-card .fee {
+    color: #1f2d3d;
+    font-weight: 700;
+    font-size: 19px;
+    margin-bottom: 16px;
+}
+
+.doctor-book-btn {
+    display: block;
+    width: 100%;
+    max-width: 260px;
+    margin: 0 auto 8px;
+    padding: 13px 12px;
+    text-align: center;
+    font-size: 15px;
+}
+
+/* Tablet */
+@media screen and (max-width: 900px) {
+    .doctor-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Mobile */
+@media screen and (max-width: 600px) {
+
+    .navbar {
+        padding: 14px 16px;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    .logo {
+        font-size: 18px;
+    }
+
+    .navbar nav {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .navbar nav a {
+        margin-left: 0;
+        font-size: 14px;
+    }
+
+    .btn-outline {
+        padding: 7px 11px;
+    }
+
+    .doctor-page {
+        padding: 25px 16px 40px;
+    }
+
+    .doctor-page .page-title {
+        font-size: 29px;
+        margin-bottom: 24px;
+    }
+
+    .doctor-grid {
+        grid-template-columns: 1fr;
+        max-width: 380px;
+        gap: 22px;
+    }
+
+    .doctor-card {
+        padding: 14px;
+    }
+
+    .doctor-photo {
+        height: 230px;
+    }
+
+    .doctor-card h3 {
+        font-size: 21px;
+    }
+
+    .doctor-card p {
+        font-size: 15px;
+    }
+
+    .doctor-card .fee {
+        font-size: 18px;
+    }
+}

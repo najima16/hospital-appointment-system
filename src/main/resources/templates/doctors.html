@@ -1,37 +1,79 @@
+
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Our Doctors</title>
+    <title>Our Doctors - CityCare Hospital</title>
     <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
+
 <body>
 
     <header class="navbar">
-        <a th:href="@{/}" class="logo-link"><h1 class="logo">CityCare Hospital</h1></a>
+        <a th:href="@{/}" class="logo-link">
+            <h1 class="logo">CityCare Hospital</h1>
+        </a>
+
         <nav>
-            <a href="#">Login</a>
-            <a href="#" class="btn-outline">Register</a>
+            <a th:href="@{/login}">Login</a>
+            <a th:href="@{/register}" class="btn-outline">Register</a>
         </nav>
     </header>
 
-    <main class="page">
+    <main class="page doctor-page">
+
         <h2 class="page-title">Our Doctors</h2>
 
-        <section class="features">
-            <div class="card" th:each="doctor : ${doctors}">
-                <h3 th:text="${doctor.user.fullName}">Doctor Name</h3>
-                <p class="specialization" th:text="${doctor.specialization}">Specialization</p>
-                <p th:text="${doctor.qualification}">Qualification</p>
-                <p th:text="${doctor.experienceYears} + ' years experience'">0 years</p>
-                <p class="fee" th:text="'Fee: ₹' + ${doctor.consultationFee}">Fee</p>
+        <section class="doctor-grid">
 
-                <a th:href="@{/patient/book/{id}(id=${doctor.id})}" class="btn btn-small card-btn">Book appointment</a>
+            <div class="doctor-card"
+                 th:each="doctor, doctorIndex : ${doctors}">
+
+                <img class="doctor-photo"
+                     th:src="${doctorIndex.index == 0} ? @{/images/doctor1.jpg} : (${doctorIndex.index == 1} ? @{/images/doctor2.jpg} : @{/images/doctor3.jpg})"
+                     th:alt="${doctor.user.fullName}"
+                     loading="lazy">
+
+                <h3 th:text="${doctor.user.fullName}">
+                    Doctor Name
+                </h3>
+
+                <p class="specialization"
+                   th:text="${doctor.specialization}">
+                    Specialization
+                </p>
+
+                <p th:text="${doctor.qualification}">
+                    Qualification
+                </p>
+
+                <p th:text="${doctor.experienceYears} + ' years experience'">
+                    Experience
+                </p>
+
+                <div class="doctor-divider"></div>
+
+                <p class="fee"
+                   th:text="'Fee: ₹' + ${doctor.consultationFee}">
+                    Fee
+                </p>
+
+                <a th:href="@{/patient/book/{id}(id=${doctor.id})}"
+                   class="btn doctor-book-btn">
+                    Book appointment
+                </a>
+
             </div>
+
         </section>
 
-        <p class="empty" th:if="${#lists.isEmpty(doctors)}">No doctors available right now.</p>
+        <p class="empty"
+           th:if="${#lists.isEmpty(doctors)}">
+            No doctors available right now.
+        </p>
+
     </main>
 
 </body>
